@@ -1,0 +1,147 @@
+@startuml
+
+class InAppNotificationAdapter {
+	{method} +getChannel () : NotificationChannel
+	{method} +send ( NotificationMessage ) : NotificationResult
+}
+
+
+class JsonSmsAdapter {
+	{method} +getChannel () : NotificationChannel
+	{method} +send ( NotificationMessage ) : NotificationResult
+}
+
+
+enum NotificationChannel {
+	{field} +APP
+	{field} +EMAIL
+	{field} +PUSH
+	{field} +SMS
+}
+
+
+class NotificationConfig {
+	{method} +notificationSenderRegistry ( List ) : NotificationSenderRegistry
+	{method} +sendNotificationHandler () : SendNotificationHandler
+}
+
+
+annotation NotificationController
+
+class NotificationMessage {
+	{field} -attachmentUrl : String
+	{field} -body : String
+	{field} -destination : String
+	{field} -subject : String
+	{method} +attachmentUrl () : String
+	{method} +body () : String
+	{method} +channel () : NotificationChannel
+	{method} +destination () : String
+	{method}  {static} +email ( String , String , String ) : NotificationMessage
+	{method} +equals ( Object ) : boolean
+	{method} +hashCode () : int
+	{method}  {static} +inApp ( String , String ) : NotificationMessage
+	{method} +priority () : NotificationPriority
+	{method}  {static} +push ( String , String , String ) : NotificationMessage
+	{method}  {static} +sms ( String , String ) : NotificationMessage
+	{method} +subject () : String
+	{method} +toString () : String
+}
+
+
+enum NotificationPriority {
+	{field} +HIGH
+	{field} +LOW
+	{field} +NORMAL
+}
+
+
+class NotificationResult {
+	{field} -destination : String
+	{field} -errorMessage : String
+	{field} -success : boolean
+	{method} +channel () : NotificationChannel
+	{method} +destination () : String
+	{method} +equals ( Object ) : boolean
+	{method} +errorMessage () : String
+	{method}  {static} +failure ( NotificationChannel , String , String ) : NotificationResult
+	{method} +hashCode () : int
+	{method} +success () : boolean
+	{method}  {static} +success ( NotificationChannel , String ) : NotificationResult
+	{method} +toString () : String
+}
+
+
+interface NotificationSender {
+	{method}  {abstract} +getChannel () : NotificationChannel
+	{method}  {abstract} +send ( NotificationMessage ) : NotificationResult
+}
+
+
+class NotificationSenderRegistry {
+	{method} +clear () : void
+	{method} +getAvailableChannels () : Collection
+	{method} +getSender ( NotificationChannel ) : NotificationSender
+	{method} +register ( NotificationSender ) : void
+	{method} +replace ( NotificationSender ) : void
+}
+
+
+class SendNotificationAction {
+	{method} +handle ( SendNotificationRequest ) : ResponseEntity
+}
+
+
+class SendNotificationHandler {
+	{method} +handle ( NotificationMessage ) : NotificationResult
+}
+
+
+class SendNotificationRequest {
+	{field} -attachmentUrl : String
+	{field} -body : String
+	{field} -destination : String
+	{field} -subject : String
+	{method} +attachmentUrl () : String
+	{method} +body () : String
+	{method} +channel () : NotificationChannel
+	{method} +destination () : String
+	{method} +equals ( Object ) : boolean
+	{method} +hashCode () : int
+	{method} +priority () : NotificationPriority
+	{method} +subject () : String
+	{method} +toString () : String
+}
+
+
+class SoapSmsAdapter {
+	{method} +getChannel () : NotificationChannel
+	{method} +send ( NotificationMessage ) : NotificationResult
+}
+
+
+class UrlSmsAdapter {
+	{method} +getChannel () : NotificationChannel
+	{method} +send ( NotificationMessage ) : NotificationResult
+}
+
+
+
+
+InAppNotificationAdapter ..|>  NotificationSender
+JsonSmsAdapter ..|>  NotificationSender
+NotificationMessage *--  NotificationChannel : channel
+NotificationMessage *--  NotificationPriority : priority
+NotificationResult *--  NotificationChannel : channel
+NotificationSenderRegistry "1" o-- "0..*"  NotificationChannel : senders
+NotificationSenderRegistry "1" o-- "0..*"  NotificationSender : senders
+NotificationSenderRegistry *--  NotificationSenderRegistry : INSTANCE
+SendNotificationAction *--  SendNotificationHandler : sendNotificationHandler
+SendNotificationAction --  NotificationController
+SendNotificationRequest *--  NotificationChannel : channel
+SendNotificationRequest *--  NotificationPriority : priority
+SoapSmsAdapter ..|>  NotificationSender
+UrlSmsAdapter ..|>  NotificationSender
+
+
+@enduml

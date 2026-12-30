@@ -1,0 +1,51 @@
+@startuml
+
+class ApplicationException {
+}
+
+
+class ApplicationExceptionHandler {
+	{method} +handleEntityNotFound ( EntityNotFoundException ) : ResponseEntity
+}
+
+
+class EntityNotFoundException {
+}
+
+
+class NotificationMessages {
+	{field} {static} +EMPTY_BODY : String
+	{field} {static} +EMPTY_DESTINATION : String
+	{field} {static} +NULL_CHANNEL : String
+	{field} {static} +NULL_MESSAGE : String
+	{method}  {static} +senderAlreadyRegistered ( String ) : String
+	{method}  {static} +senderNotRegistered ( String ) : String
+}
+
+
+class OperatorMessages {
+	{field} {static} +EMPTY_OPERATOR_CODE : String
+	{method}  {static} +invalidAccountForOperator ( String , String ) : String
+	{method}  {static} +operatorAlreadyRegistered ( String ) : String
+	{method}  {static} +operatorNotRegistered ( String ) : String
+	{method}  {static} +subscriptionConfirmed ( String ) : String
+}
+
+
+class UserMessages {
+	{field} {static} +EMPTY_AUTH_METHOD_CODE : String
+	{field} {static} +INVALID_CREDENTIALS : String
+	{field} {static} +INVALID_OTP_CODE : String
+	{method}  {static} +authMethodAlreadyRegistered ( String ) : String
+	{method}  {static} +authMethodNotRegistered ( String ) : String
+	{method}  {static} +authPreferenceNotFound ( String ) : String
+	{method}  {static} +userNotFound ( String ) : String
+}
+
+
+
+
+EntityNotFoundException --|>  ApplicationException
+
+
+@enduml

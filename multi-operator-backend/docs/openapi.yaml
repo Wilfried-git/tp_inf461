@@ -10,6 +10,8 @@ tags:
   description: Gestion des utilisateurs et authentification multi-méthodes
 - name: Operators
   description: Gestion des abonnements opérateur
+- name: Notifications
+  description: Gestion de l'envoi des notifications
 paths:
   /api/operators/subscribe:
     post:
@@ -30,11 +32,30 @@ paths:
             '*/*':
               schema:
                 $ref: "#/components/schemas/SubscriptionResult"
+  /api/notifications/send:
+    post:
+      tags:
+      - Notifications
+      summary: Envoyer une notification via l'adaptateur actif du canal choisi
+      operationId: handle_1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SendNotificationRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/NotificationResult"
   /api/auth/register:
     post:
       tags:
       - Module User & Auth
-      operationId: handle_1
+      operationId: handle_2
       requestBody:
         content:
           application/json:
@@ -52,7 +73,7 @@ paths:
     post:
       tags:
       - Module User & Auth
-      operationId: handle_2
+      operationId: handle_3
       requestBody:
         content:
           application/json:
@@ -85,6 +106,46 @@ components:
         operatorCode:
           type: string
         accountNumber:
+          type: string
+        errorMessage:
+          type: string
+    SendNotificationRequest:
+      type: object
+      properties:
+        channel:
+          type: string
+          enum:
+          - SMS
+          - EMAIL
+          - PUSH
+          - APP
+        destination:
+          type: string
+        subject:
+          type: string
+        body:
+          type: string
+        priority:
+          type: string
+          enum:
+          - LOW
+          - NORMAL
+          - HIGH
+        attachmentUrl:
+          type: string
+    NotificationResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+        channel:
+          type: string
+          enum:
+          - SMS
+          - EMAIL
+          - PUSH
+          - APP
+        destination:
           type: string
         errorMessage:
           type: string

@@ -2,18 +2,27 @@
 
 Les fichiers générés sont placés dans `docs/`.
 
+## Lancer le backend
+
+```bash
+./mvnw spring-boot:run
+```
+
 ## Diagrammes PlantUML
 
 ```bash
-./mvnw compile -Puml
+./scripts/generate-diagrams.sh
 ```
 
-Génère un diagramme pour chacun des modules présents (`user` et `operator`) :
+Le script détecte les packages directs sous `src/main/java/com/bank/multi_operator_backend/` et génère `docs/<module>-architecture.puml` pour chacun.
 
-- `docs/user-architecture.puml`
-- `docs/operator-architecture.puml`
+Pour générer un seul module :
 
-Le profil retire aussi les noms de paramètres synthétiques du générateur.
+```bash
+./mvnw compile -Puml -Duml.module=operator
+```
+
+Le profil retire les noms de paramètres synthétiques du générateur.
 
 ## OpenAPI / Swagger
 
@@ -34,5 +43,5 @@ mkdir -p docs && curl -sf http://localhost:8080/v3/api-docs -o docs/openapi.json
 Avec le serveur déjà démarré :
 
 ```bash
-./mvnw compile -Puml && mkdir -p docs && curl -sf http://localhost:8080/v3/api-docs.yaml -o docs/openapi.yaml
+./scripts/generate-diagrams.sh && mkdir -p docs && curl -sf http://localhost:8080/v3/api-docs.yaml -o docs/openapi.yaml
 ```

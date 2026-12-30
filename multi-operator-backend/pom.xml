@@ -83,6 +83,9 @@
 	<profiles>
 		<profile>
 			<id>uml</id>
+			<properties>
+				<uml.module>user</uml.module>
+			</properties>
 			<build>
 				<plugins>
 					<plugin>
@@ -106,28 +109,15 @@
 						</configuration>
 						<executions>
 							<execution>
-								<id>generate-user-module-uml</id>
+								<id>generate-module-uml</id>
 								<phase>compile</phase>
 								<goals>
 									<goal>generate</goal>
 								</goals>
 								<configuration>
-									<outputFilename>user-architecture.puml</outputFilename>
+									<outputFilename>${uml.module}-architecture.puml</outputFilename>
 									<scanPackages>
-										<scanPackage>com.bank.multi_operator_backend.user</scanPackage>
-									</scanPackages>
-								</configuration>
-							</execution>
-							<execution>
-								<id>generate-operator-module-uml</id>
-								<phase>compile</phase>
-								<goals>
-									<goal>generate</goal>
-								</goals>
-								<configuration>
-									<outputFilename>operator-architecture.puml</outputFilename>
-									<scanPackages>
-										<scanPackage>com.bank.multi_operator_backend.operator</scanPackage>
+										<scanPackage>com.bank.multi_operator_backend.${uml.module}</scanPackage>
 									</scanPackages>
 								</configuration>
 							</execution>
