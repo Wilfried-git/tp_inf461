@@ -1,0 +1,231 @@
+@startuml
+
+class AuthCredentialEntity {
+	{field} -methodCode : String
+	{field} -secretPayload : String
+	{field} -userId : String
+}
+
+
+interface AuthCredentialEntityJpaRepository {
+	{method}  {abstract} +findByUserIdAndMethodCode ( String , String ) : Optional
+}
+
+
+class AuthCredentialId {
+	{field} -methodCode : String
+	{field} -userId : String
+	{method} +equals ( Object ) : boolean
+	{method} +hashCode () : int
+}
+
+
+class AuthCredentials {
+	{field} -value : String
+	{method} +equals ( Object ) : boolean
+	{method} +hashCode () : int
+	{method} +toString () : String
+	{method} +value () : String
+}
+
+
+interface AuthMethod {
+	{method}  {abstract} +authenticate ( String , AuthCredentials ) : AuthResult
+	{method}  {abstract} +enroll ( String , AuthCredentials ) : void
+	{method}  {abstract} +getCode () : String
+}
+
+
+class AuthMethodConfig {
+	{method} +authMethodRegister ( List , PasswordAuth ) : AuthMethodRegister
+	{method} +loginHandler ( UserRepository , UserAuthPreference ) : LoginHandler
+	{method} +passwordEncoder () : PasswordEncoder
+	{method} +registerHandler ( UserRepository , UserAuthPreference ) : RegisterHandler
+}
+
+
+class AuthMethodRegister {
+	{method} +clear () : void
+	{method} +getAvailableCodes () : Collection
+	{method} +getMethod ( String ) : AuthMethod
+	{method}  {static} +initialize ( Collection , AuthMethod ) : AuthMethodRegister <<synchronized>> 
+	{method} -normalize ( String ) : String
+	{method} +register ( AuthMethod ) : void
+	{method} +registerAll ( Collection ) : void
+	{method} +unregister ( String ) : void
+}
+
+
+class AuthResult {
+	{field} -errorMessage : String
+	{field} -methodUsed : String
+	{field} -success : boolean
+	{field} -token : String
+	{method} +equals ( Object ) : boolean
+	{method} +errorMessage () : String
+	{method}  {static} +failure ( String , String ) : AuthResult
+	{method} +hashCode () : int
+	{method} +methodUsed () : String
+	{method} +success () : boolean
+	{method}  {static} +success ( String ) : AuthResult
+	{method} +toString () : String
+	{method} +token () : String
+}
+
+
+class JpaUserAuthPreference {
+	{method} +getAuthMethod ( String ) : Optional
+	{method} +saveAuthMethod ( String , String ) : void
+}
+
+
+class JpaUserRepository {
+	{method} +ofId ( String ) : Optional
+	{method} +save ( User ) : void
+}
+
+
+class LoginAction {
+	{method} +handle ( LoginRequest ) : AuthResult
+}
+
+
+class LoginHandler {
+	{method} +handle ( String , AuthCredentials ) : AuthResult
+}
+
+
+class LoginRequest {
+	{field} -userId : String
+	{method} +credentials () : AuthCredentials
+	{method} +equals ( Object ) : boolean
+	{method} +hashCode () : int
+	{method} +toString () : String
+	{method} +userId () : String
+}
+
+
+class PasswordAuth {
+	{method} +authenticate ( String , AuthCredentials ) : AuthResult
+	{method} +enroll ( String , AuthCredentials ) : void
+	{method} +getCode () : String
+}
+
+
+class PasswordHashingService {
+	{field} -passwordEncoder : PasswordEncoder
+	{method} +hash ( String ) : String
+	{method} +matches ( String , String ) : boolean
+}
+
+
+class RegisterAction {
+	{method} +handle ( RegisterRequest ) : RegisterResponse
+}
+
+
+class RegisterHandler {
+	{method} +handle ( String ) : RegistrationResult
+}
+
+
+class RegisterRequest {
+	{field} -password : String
+	{method} +equals ( Object ) : boolean
+	{method} +hashCode () : int
+	{method} +password () : String
+	{method} +toString () : String
+}
+
+
+class RegisterResponse {
+	{field} -method : String
+	{field} -userId : String
+	{method} +equals ( Object ) : boolean
+	{method} +hashCode () : int
+	{method} +method () : String
+	{method} +toString () : String
+	{method} +userId () : String
+}
+
+
+class RegistrationResult {
+	{field} -methodCode : String
+	{field} -userId : String
+	{method} +equals ( Object ) : boolean
+	{method} +hashCode () : int
+	{method} +methodCode () : String
+	{method} +toString () : String
+	{method} +userId () : String
+}
+
+
+class User {
+	{field} -id : String
+	{field} -role : Role
+	{method} +authenticate ( String , AuthCredentials ) : AuthResult
+	{method}  {static} +createAdmin () : User
+	{method}  {static} +createClient () : User
+	{method} +enrollDefault ( AuthCredentials ) : String
+	{method}  {static} +restore ( String , String ) : User
+}
+
+
+annotation UserAuthController
+
+interface UserAuthPreference {
+	{method}  {abstract} +getAuthMethod ( String ) : Optional
+	{method}  {abstract} +saveAuthMethod ( String , String ) : void
+}
+
+
+class UserEntity {
+	{field} -role : String
+	{field} -userId : String
+}
+
+
+interface UserEntityJpaRepository {
+}
+
+
+class UserPreferenceEntity {
+	{field} -authMethodCode : String
+	{field} -userId : String
+}
+
+
+interface UserPreferenceEntityJpaRepository {
+}
+
+
+interface UserRepository {
+	{method}  {abstract} +ofId ( String ) : Optional
+	{method}  {abstract} +save ( User ) : void
+}
+
+
+
+
+AuthMethodRegister "1" o-- "0..*"  AuthMethod : methods
+AuthMethodRegister -->  AuthMethod : defaultMethod
+AuthMethodRegister -->  AuthMethodRegister : instance
+JpaUserAuthPreference *--  UserPreferenceEntityJpaRepository : jpaRepository
+JpaUserAuthPreference ..|>  UserAuthPreference
+JpaUserRepository *--  UserEntityJpaRepository : jpaRepository
+JpaUserRepository ..|>  UserRepository
+LoginAction *--  LoginHandler : loginHandler
+LoginAction --  UserAuthController
+LoginHandler *--  UserAuthPreference : userPref
+LoginHandler *--  UserRepository : userRepo
+LoginRequest *--  AuthCredentials : credentials
+PasswordAuth *--  AuthCredentialEntityJpaRepository : credentialRepository
+PasswordAuth *--  PasswordHashingService : passwordHashingService
+PasswordAuth ..|>  AuthMethod
+RegisterAction *--  RegisterHandler : registerHandler
+RegisterAction --  UserAuthController
+RegisterHandler *--  UserAuthPreference : userAuthPreference
+RegisterHandler *--  UserRepository : userRepository
+
+
+@enduml

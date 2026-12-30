@@ -1,0 +1,125 @@
+openapi: 3.1.0
+info:
+  title: OpenAPI definition
+  version: v0
+servers:
+- url: http://localhost:8080
+  description: Generated server url
+tags:
+- name: Module User & Auth
+  description: Gestion des utilisateurs et authentification multi-méthodes
+- name: Operators
+  description: Gestion des abonnements opérateur
+paths:
+  /api/operators/subscribe:
+    post:
+      tags:
+      - Operators
+      summary: Valider et souscrire un compte auprès d'un opérateur
+      operationId: handle
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubscribeRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/SubscriptionResult"
+  /api/auth/register:
+    post:
+      tags:
+      - Module User & Auth
+      operationId: handle_1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+        required: true
+      responses:
+        "201":
+          description: Created
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/RegisterResponse"
+  /api/auth/login:
+    post:
+      tags:
+      - Module User & Auth
+      operationId: handle_2
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/AuthResult"
+components:
+  schemas:
+    SubscribeRequest:
+      type: object
+      properties:
+        userId:
+          type: string
+        operatorCode:
+          type: string
+        accountNumber:
+          type: string
+    SubscriptionResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+        operatorCode:
+          type: string
+        accountNumber:
+          type: string
+        errorMessage:
+          type: string
+    RegisterRequest:
+      type: object
+      properties:
+        password:
+          type: string
+    RegisterResponse:
+      type: object
+      properties:
+        userId:
+          type: string
+        method:
+          type: string
+    AuthCredentials:
+      type: object
+      properties:
+        value:
+          type: string
+    LoginRequest:
+      type: object
+      properties:
+        userId:
+          type: string
+        credentials:
+          $ref: "#/components/schemas/AuthCredentials"
+    AuthResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+        methodUsed:
+          type: string
+        token:
+          type: string
+        errorMessage:
+          type: string

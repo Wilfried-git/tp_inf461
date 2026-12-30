@@ -1,0 +1,133 @@
+@startuml
+
+interface AccountValidator {
+	{method}  {abstract} +validate ( String ) : boolean
+}
+
+
+class MtnAccountValidator {
+	{method} +validate ( String ) : boolean
+}
+
+
+class MtnNotifier {
+	{method} +notify ( String , String ) : void
+}
+
+
+class MtnToolkitFactory {
+	{method} +createAccountValidator () : AccountValidator
+	{method} +createNotifier () : Notifier
+	{method} +getOperatorCode () : String
+}
+
+
+interface Notifier {
+	{method}  {abstract} +notify ( String , String ) : void
+}
+
+
+class Operator {
+	{field} -code : String
+	{method}  {static} +ofCode ( String ) : Operator
+	{method} +subscribe ( String , String ) : SubscriptionResult
+}
+
+
+class OperatorConfig {
+	{method} +operatorToolkitRegistry ( List ) : OperatorToolkitRegistry
+	{method} +subscriptionHandler () : SubscriptionHandler
+}
+
+
+annotation OperatorController
+
+interface OperatorToolkitFactory {
+	{method}  {abstract} +createAccountValidator () : AccountValidator
+	{method}  {abstract} +createNotifier () : Notifier
+	{method}  {abstract} +getOperatorCode () : String
+}
+
+
+class OperatorToolkitRegistry {
+	{method} +clear () : void
+	{method} +getAvailableCodes () : Collection
+	{method} +getToolkit ( String ) : OperatorToolkitFactory
+	{method} -normalize ( String ) : String
+	{method} +register ( OperatorToolkitFactory ) : void
+	{method} +unregister ( String ) : void
+}
+
+
+class OrangeAccountValidator {
+	{method} +validate ( String ) : boolean
+}
+
+
+class OrangeNotifier {
+	{method} +notify ( String , String ) : void
+}
+
+
+class OrangeToolkitFactory {
+	{method} +createAccountValidator () : AccountValidator
+	{method} +createNotifier () : Notifier
+	{method} +getOperatorCode () : String
+}
+
+
+class SubscribeAction {
+	{method} +handle ( SubscribeRequest ) : ResponseEntity
+}
+
+
+class SubscribeRequest {
+	{field} -accountNumber : String
+	{field} -operatorCode : String
+	{field} -userId : String
+	{method} +accountNumber () : String
+	{method} +equals ( Object ) : boolean
+	{method} +hashCode () : int
+	{method} +operatorCode () : String
+	{method} +toString () : String
+	{method} +userId () : String
+}
+
+
+class SubscriptionHandler {
+	{method} +handle ( String , String , String ) : SubscriptionResult
+}
+
+
+class SubscriptionResult {
+	{field} -accountNumber : String
+	{field} -errorMessage : String
+	{field} -operatorCode : String
+	{field} -success : boolean
+	{method} +accountNumber () : String
+	{method} +equals ( Object ) : boolean
+	{method} +errorMessage () : String
+	{method}  {static} +failure ( String , String ) : SubscriptionResult
+	{method} +hashCode () : int
+	{method} +operatorCode () : String
+	{method} +success () : boolean
+	{method}  {static} +success ( String , String ) : SubscriptionResult
+	{method} +toString () : String
+}
+
+
+
+
+MtnAccountValidator ..|>  AccountValidator
+MtnNotifier ..|>  Notifier
+MtnToolkitFactory ..|>  OperatorToolkitFactory
+OperatorToolkitRegistry "1" o-- "0..*"  OperatorToolkitFactory : toolkits
+OperatorToolkitRegistry *--  OperatorToolkitRegistry : INSTANCE
+OrangeAccountValidator ..|>  AccountValidator
+OrangeNotifier ..|>  Notifier
+OrangeToolkitFactory ..|>  OperatorToolkitFactory
+SubscribeAction *--  SubscriptionHandler : subscriptionHandler
+SubscribeAction --  OperatorController
+
+
+@enduml

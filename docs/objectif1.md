@@ -31,7 +31,7 @@
 
 9. Code source de l'application sur GitHub.
 
-9. Une interface graphique (`React js`, `Angular` ou `Flutter`) est fortement recommandée.
+9. Une interface graphique `React js`
 
 7. Rapport (max 1 page)expliquant les compromis, difficultés rencontrées et possibilités d'évolution.
 
@@ -129,7 +129,6 @@ sequenceDiagram
     M-->>Orch: résultat (succès / échec)
     Orch-->>UI: AuthResult (token / erreur)
     UI-->>C: Accès autorisé ou refusé
-
 ```
 
 ### 5. Diagramme de classes UML (Objectif 1)
@@ -240,7 +239,6 @@ classDiagram
     AuthMethodRegister ..> AuthMethod : «instantiate»
     AuthMethod ..> AuthCredentials : «use»
     AuthMethod ..> AuthResult : «create»
-
 ```
 
 ### 6. Solution retenue
