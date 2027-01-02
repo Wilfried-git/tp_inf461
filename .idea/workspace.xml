@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="6ea14b3c-6a56-422c-8028-0e841bdb8964" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/multi-operator-backend/docs/openapi.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/multi-operator-backend/docs/openapi.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/nkappay-front/src/App.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/nkappay-front/src/App.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/nkappay-front/src/api/auth.js" beforeDir="false" afterPath="$PROJECT_DIR$/nkappay-front/src/api/auth.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/nkappay-front/src/lib/flow.js" beforeDir="false" afterPath="$PROJECT_DIR$/nkappay-front/src/lib/flow.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/nkappay-front/src/pages/LoggedIn.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/nkappay-front/src/pages/LoggedIn.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/nkappay-front/src/pages/LoginIdentify.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/nkappay-front/src/pages/LoginIdentify.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/nkappay-front/src/pages/MethodLogin.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/nkappay-front/src/pages/MethodLogin.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/nkappay-front/src/pages/Signup.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/nkappay-front/src/pages/Signup.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/nkappay-front/src/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/nkappay-front/src/style.css" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <excluded-from-favorite>
+      <branch-storage>
+        <map>
+          <entry type="LOCAL">
+            <value>
+              <list>
+                <branch-info repo="$PROJECT_DIR$" source="main" />
+              </list>
+            </value>
+          </entry>
+        </map>
+      </branch-storage>
+    </excluded-from-favorite>
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="hafiz" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1
+}</component>
+  <component name="ProjectId" id="3OFKMdoL5lvBJ0zrBRkkYXqQteo" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;OpenAPI/Swagger Code Generator.openapi.yaml.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;show.migrate.to.gradle.popup&quot;: &quot;false&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RunManager">
+    <configuration name="openapi.yaml" type="SwaggerCodegen" editBeforeRun="true" show_console_on_std_err="false" show_console_on_std_out="false">
+      <option name="allowRunningInParallel" value="false" />
+      <option name="customTemplatesPath" value="" />
+      <option name="generateToPath" value="C:\Users\ALLAMINE\gen" />
+      <option name="generationParameters">
+        <list />
+      </option>
+      <option name="generatorType" value="OPENAPI_GENERATOR_V7" />
+      <option name="jdkPath" value="C:\Program Files\JetBrains\IntelliJ IDEA 2024.3.5\jbr\bin\java.exe" />
+      <option name="language" value="java" />
+      <option name="projectPathOnTarget" />
+      <option name="selectedOptions">
+        <list />
+      </option>
+      <option name="specificationPath" value="C:\Users\ALLAMINE\Desktop\School\SIGL\INF461\tp_inf461\multi-operator-backend\docs\openapi.yaml" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-84258761d1cc-intellij.indexing.shared.core-IU-243.28141.41" />
+        <option value="bundled-js-predefined-d6986cc7102b-1632447f56bf-JavaScript-IU-243.28141.41" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="6ea14b3c-6a56-422c-8028-0e841bdb8964" name="Changes" comment="" />
+      <created>1798733836274</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1798733836274</updated>
+      <workItem from="1798733843037" duration="543000" />
+      <workItem from="1798734436716" duration="3069000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

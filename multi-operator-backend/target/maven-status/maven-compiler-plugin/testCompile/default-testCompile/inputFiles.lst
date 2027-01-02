@@ -1,0 +1,15 @@
+C:\Users\ALLAMINE\Desktop\School\SIGL\INF461\tp_inf461\multi-operator-backend\src\test\java\com\bank\multi_operator_backend\MultiOperatorBackendApplicationTests.java
+C:\Users\ALLAMINE\Desktop\School\SIGL\INF461\tp_inf461\multi-operator-backend\src\test\java\com\bank\multi_operator_backend\notification\senders\InAppNotificationAdapter.java
+C:\Users\ALLAMINE\Desktop\School\SIGL\INF461\tp_inf461\multi-operator-backend\src\test\java\com\bank\multi_operator_backend\notification\senders\ProviderAJsonAdapter.java
+C:\Users\ALLAMINE\Desktop\School\SIGL\INF461\tp_inf461\multi-operator-backend\src\test\java\com\bank\multi_operator_backend\notification\senders\ProviderBSoapAdapter.java
+C:\Users\ALLAMINE\Desktop\School\SIGL\INF461\tp_inf461\multi-operator-backend\src\test\java\com\bank\multi_operator_backend\notification\senders\ProviderCUrlAdapter.java
+C:\Users\ALLAMINE\Desktop\School\SIGL\INF461\tp_inf461\multi-operator-backend\src\test\java\com\bank\multi_operator_backend\notification\SendNotificationHandlerTests.java
+C:\Users\ALLAMINE\Desktop\School\SIGL\INF461\tp_inf461\multi-operator-backend\src\test\java\com\bank\multi_operator_backend\operator\SubscriptionHandlerTests.java
+C:\Users\ALLAMINE\Desktop\School\SIGL\INF461\tp_inf461\multi-operator-backend\src\test\java\com\bank\multi_operator_backend\operator\toolkits\RecordingOperatorToolkitFactory.java
+C:\Users\ALLAMINE\Desktop\School\SIGL\INF461\tp_inf461\multi-operator-backend\src\test\java\com\bank\multi_operator_backend\user\ApplicationExceptionHandlerTests.java
+C:\Users\ALLAMINE\Desktop\School\SIGL\INF461\tp_inf461\multi-operator-backend\src\test\java\com\bank\multi_operator_backend\user\LoginHandlerTests.java
+C:\Users\ALLAMINE\Desktop\School\SIGL\INF461\tp_inf461\multi-operator-backend\src\test\java\com\bank\multi_operator_backend\user\methods\OtpAuth.java
+C:\Users\ALLAMINE\Desktop\School\SIGL\INF461\tp_inf461\multi-operator-backend\src\test\java\com\bank\multi_operator_backend\user\methods\RecordingPasswordAuth.java
+C:\Users\ALLAMINE\Desktop\School\SIGL\INF461\tp_inf461\multi-operator-backend\src\test\java\com\bank\multi_operator_backend\user\RegisterHandlerTests.java
+C:\Users\ALLAMINE\Desktop\School\SIGL\INF461\tp_inf461\multi-operator-backend\src\test\java\com\bank\multi_operator_backend\user\repositories\InMemoryUserAuthPreference.java
+C:\Users\ALLAMINE\Desktop\School\SIGL\INF461\tp_inf461\multi-operator-backend\src\test\java\com\bank\multi_operator_backend\user\repositories\InMemoryUserRepository.java

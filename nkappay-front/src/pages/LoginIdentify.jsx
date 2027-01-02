@@ -1,23 +1,35 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import AuthLayout from '../components/AuthLayout'
-import MethodGrid, { METHOD_KEYS } from '../components/MethodGrid'
-import { saveIdentifier } from '../lib/flow'
 import { ArrowRight } from '../components/icons'
+import { discoverMethod, toFrontMethod } from '../api/auth'
+import { saveIdentifier, saveMethod } from '../lib/flow'
 
 export default function LoginIdentify() {
   const navigate = useNavigate()
   const [identifier, setIdentifier] = useState('')
-  const [method, setMethod] = useState('')
+  const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault()
-    if (!identifier.trim()) return setError('Saisissez votre identifiant (email ou téléphone).')
-    if (!METHOD_KEYS.includes(method)) return setError('Choisissez un moyen de connexion.')
+    const id = identifier.trim()
+    if (!id) return setError('Saisissez votre email ou votre téléphone.')
+
     setError('')
-    saveIdentifier(identifier.trim())
-    navigate(`/login/${method}`)
+    setBusy(true)
+    try {
+      const { method } = await discoverMethod(id)
+      const front = toFrontMethod(method)
+      if (!front) throw new Error(`Méthode non supportée par l'application : ${method}`)
+      saveIdentifier(id)
+      saveMethod(front)
+      navigate('/login')
+    } catch (err) {
+      setError(err.message || 'Impossible de déterminer la méthode de connexion.')
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -29,7 +41,7 @@ export default function LoginIdentify() {
 
       <form onSubmit={onSubmit} className="stack">
         <label className="field">
-          <span>Identifiant</span>
+          <span>Email ou téléphone</span>
           <input
             type="text"
             value={identifier}
@@ -39,15 +51,21 @@ export default function LoginIdentify() {
           />
         </label>
 
-        <div className="field">
-          <span>Moyen de connexion</span>
-          <MethodGrid value={method} onChange={setMethod} />
-        </div>
-
         {error && <p className="error">{error}</p>}
 
-        <button type="submit" className="btn btn--primary btn--block">
-          Continuer <ArrowRight width={18} height={18} />
+        <button type="submit" className="btn btn--primary btn--block" disabled={busy}>
+          {busy ? 'Vérification…' : 'Continuer'}
+          {!busy && <ArrowRight width={18} height={18} />}
+        </button>
+
+        <div className="or-divider"><span>ou</span></div>
+
+        <button
+          type="button"
+          className="btn btn--ghost btn--block"
+          onClick={() => navigate('/catalogue')}
+        >
+          Continuer en tant que visiteur
         </button>
 
         <p className="muted">

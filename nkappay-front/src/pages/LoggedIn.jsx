@@ -1,5 +1,5 @@
 import { Navigate } from 'react-router-dom'
-import { clearFlow } from '../lib/flow'
+import { clearAll } from '../lib/flow'
 
 export default function LoggedIn() {
   const raw = sessionStorage.getItem('auth.result')
@@ -11,15 +11,13 @@ export default function LoggedIn() {
       <div className="done__card">
         <div className="done__check" aria-hidden>✓</div>
         <h1>Connexion réussie</h1>
-        <p>Bienvenue, <strong>{res.profile.identifier}</strong>.</p>
-        <p>
-          Vous allez être redirigé vers le tableau de bord{' '}
-          <strong>{res.dashboard === 'admin' ? 'administrateur' : 'client'}</strong>.
+        <p>Bienvenue, <strong>{res.identifier}</strong>.</p>
+        <p className="muted small">
+          Méthode utilisée : <strong>{res.methodUsed}</strong>
         </p>
-        <p className="muted small">Méthode utilisée : <strong>{res.method}</strong></p>
         <button
           className="btn btn--primary btn--block"
-          onClick={() => { clearFlow(); window.location.href = '/' }}
+          onClick={() => { clearAll(); window.location.href = '/' }}
         >
           Se déconnecter
         </button>

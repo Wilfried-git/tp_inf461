@@ -1,0 +1,15 @@
+com\bank\multi_operator_backend\notification\senders\ProviderAJsonAdapter.class
+com\bank\multi_operator_backend\user\methods\RecordingPasswordAuth.class
+com\bank\multi_operator_backend\notification\senders\ProviderBSoapAdapter.class
+com\bank\multi_operator_backend\user\RegisterHandlerTests.class
+com\bank\multi_operator_backend\user\repositories\InMemoryUserAuthPreference.class
+com\bank\multi_operator_backend\operator\SubscriptionHandlerTests.class
+com\bank\multi_operator_backend\MultiOperatorBackendApplicationTests.class
+com\bank\multi_operator_backend\notification\senders\InAppNotificationAdapter.class
+com\bank\multi_operator_backend\notification\SendNotificationHandlerTests.class
+com\bank\multi_operator_backend\user\LoginHandlerTests.class
+com\bank\multi_operator_backend\user\ApplicationExceptionHandlerTests.class
+com\bank\multi_operator_backend\operator\toolkits\RecordingOperatorToolkitFactory.class
+com\bank\multi_operator_backend\notification\senders\ProviderCUrlAdapter.class
+com\bank\multi_operator_backend\user\repositories\InMemoryUserRepository.class
+com\bank\multi_operator_backend\user\methods\OtpAuth.class
